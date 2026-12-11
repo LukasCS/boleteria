@@ -23,7 +23,8 @@ class DoorCheck
     /** @return array<string, mixed> */
     public function scan(Event $event, string $payload, ?User $user): array
     {
-        $code = $this->codes->parse($payload);
+        // The QR payload, or the code printed under it when it is typed in the door page's code box.
+        $code = $this->codes->parse($payload) ?? $this->codes->typed($payload);
         $ticket = $code === null ? null : Ticket::with('order')->where('code', $code)->first();
 
         if ($ticket === null) {

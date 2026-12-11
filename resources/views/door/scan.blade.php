@@ -22,7 +22,7 @@
     </div>
 
     <form id="manual" class="filters">
-        <input id="manual-code" placeholder="Or paste the ticket code (BOL1…)" autocomplete="off">
+        <input id="manual-code" placeholder="Or type the code printed on the ticket" autocomplete="off">
         <button>Check</button>
     </form>
 </div>

@@ -33,6 +33,20 @@ class DoorTest extends TestCase
         $this->assertSame(['admitted', 'already_used'], Scan::orderBy('id')->pluck('result')->all());
     }
 
+    public function test_code_printed_on_the_ticket_can_be_typed(): void
+    {
+        $event = $this->makeEvent();
+        $ticket = app(TicketSales::class)->buy($event, 'Ana Rojas', 'ana@example.com', 1)->tickets->first();
+        $this->actingAs($this->makeStaff());
+
+        $typed = strtolower(substr($ticket->code, 0, 13)).' '.substr($ticket->code, 13);
+        $this->scan($event, $typed)->assertJson(['result' => 'admitted', 'ticket' => ['number' => 1]]);
+        $this->scan($event, $ticket->code)->assertJson(['result' => 'already_used']);
+
+        $changed = substr($ticket->code, 0, 25).($ticket->code[25] === 'X' ? 'Y' : 'X');
+        $this->scan($event, $changed)->assertJson(['result' => 'invalid']);
+    }
+
     public function test_forged_and_wrong_event_and_cancelled_tickets_are_refused(): void
     {
         $event = $this->makeEvent();

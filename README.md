@@ -42,11 +42,15 @@ signature check before the database is read.
 **The scanner page** (`public/js/door.js`) uses the browser's built-in
 `BarcodeDetector` when it has one, and otherwise jsQR (bundled in
 `public/vendor/jsqr`, Apache 2.0). Browsers only allow the camera on https or
-localhost. A text box takes a pasted code when there is no camera.
+localhost. When there is no camera, or it cannot read a code, door staff type
+the 26-character code printed under the QR code into a text box. That code has
+no signature, so the database decides; it is 130 random bits and cannot be
+guessed.
 
 ## Run it
 
 Needs PHP 8.3 with pdo_sqlite, Composer, and Node (Node only for the checks).
+The race check also needs PHP's pcntl extension (Linux and macOS only).
 
 ```bash
 composer install
@@ -79,7 +83,7 @@ with jsQR, and scans them at the door through the scan API. Last run: `CHECK PAS
 
 | Check | Result |
 | --- | --- |
-| Tests (`php artisan test`) | 19 tests, 88 assertions, all pass |
+| Tests (`php artisan test`) | 20 tests, 91 assertions, all pass |
 | Race check: 40 processes each buy 2 tickets at the same moment, 50 seats | 25 orders filled, 15 refused, 0 errors; exactly 50 tickets, numbered 1 to 50 with no repeats |
 | Race check: one ticket scanned by 20 processes at the same moment | 1 let in, 19 refused as already used, 0 errors |
 | QR codes on the ticket page decoded with jsQR | each decodes to its ticket's exact payload |
@@ -87,8 +91,22 @@ with jsQR, and scans them at the door through the scan API. Last run: `CHECK PAS
 | End to end over HTTP | first scan let in, second scan refused, changed code refused, ticket at the wrong event refused |
 | `composer audit` | no security advisories |
 
-Not tested here: the camera on a real phone. This machine has no browser
-or camera.
+`python scripts/see_it_run.py` (Docker, Playwright, Chrome, ffmpeg) runs `scripts/check.sh` and `composer audit`
+in `scripts/Dockerfile.check` (PHP 8.3, Composer, Node 24), then uses the app in production mode in Chrome: it buys
+2 tickets through the form, signs in as the door account, and gives the door page Chrome's fake camera playing a
+video of the first ticket's QR code. The page's own camera code and jsQR read it: "Let in", the count goes from 0
+to 1, and the same ticket a few seconds later says "Already used". The code printed under the second ticket,
+typed into the code box, lets that person in. 13 of 13 on 2026-12-11. `--bench` adds `scripts/bench.php`.
+
+Running it on the laptop found a real problem: the code printed under each QR code was refused at the door as
+"Not valid", because the door only took the signed QR text. The door now also takes the printed code (test
+`test_code_printed_on_the_ticket_can_be_typed`).
+
+![The door page after the fake camera showed a ticket](docs/door-let-in.png)
+
+Not tested: the camera of a real phone. The fake camera in Chrome runs the same page code, but not a phone's
+camera or its built-in QR reader (`BarcodeDetector`, which desktop Chrome on Windows and Linux does not have, so
+the run used jsQR).
 
 ## Measured speed
 
@@ -122,6 +140,22 @@ Four at a time, 500 requests per test:
 
 No request failed in any run. Every "new ticket" scan returned "admitted".
 Drawing the QR codes takes most of the ticket page's time, about 8 ms per code.
+
+Run again twice on a Windows laptop (Intel Core Ultra 9 275HX) on 2026-12-11, in Docker limited to 4 CPUs,
+PHP 8.3.37 with OPcache, the same server setup (`bench-results/2026-12-11-laptop.txt`). The medians:
+
+| Request | One at a time: p50 (run 1 / run 2) | Four at a time: p50 (run 1 / run 2) |
+| --- | --- | --- |
+| Event list | 6.1 / 5.2 | 4.6 / 4.9 |
+| Event page | 5.1 / 4.2 | 3.7 / 3.6 |
+| Ticket page with 3 QR codes | 22.5 / 18.6 | 22.1 / 18.7 |
+| Door scan, new ticket | 7.6 / 6.5 | 7.0 / 10.1 |
+| Door scan, used ticket | 7.8 / 13.1 | 8.4 / 6.7 |
+| Buy 1 ticket | 6.9 / 6.6 | 7.6 / 8.6 |
+
+The medians are lower than on the build machine. The slow end is not steady here: p99 ranged from 6.7 ms to
+640 ms between the two runs, with the largest values on the requests that write to SQLite. Docker on Windows
+runs in a virtual machine on a laptop doing other work, so the full numbers are in the file. No request failed.
 
 To measure again, start the server as above and run
 `php scripts/bench.php http://127.0.0.1:8100 500 4`. Set `ORDERS_PER_MINUTE`

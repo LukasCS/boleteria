@@ -1,0 +1,8 @@
+# The image scripts/see_it_run.py runs the checks in: PHP 8.3 (with pdo_sqlite and OPcache), Composer and Node.
+FROM node:24-bookworm-slim AS node
+FROM php:8.3-cli-bookworm
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends curl git unzip sqlite3 >/dev/null \
+    && rm -rf /var/lib/apt/lists/* && docker-php-ext-enable opcache && docker-php-ext-install pcntl >/dev/null
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+ENV COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_HOME=/composer

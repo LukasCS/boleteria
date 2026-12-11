@@ -60,6 +60,18 @@ class TicketCodes
         return hash_equals($this->sign($code), $signature) ? $code : null;
     }
 
+    /**
+     * The code printed under the QR code, typed by door staff when the camera cannot read it: 26 characters,
+     * case and spaces or dashes ignored. Returns null when it cannot be a ticket code. It has no signature, so
+     * the database decides; the code itself is 130 random bits and cannot be guessed.
+     */
+    public function typed(string $text): ?string
+    {
+        $code = strtoupper(str_replace([' ', '-'], '', trim($text)));
+
+        return strlen($code) === 26 && strspn($code, self::ALPHABET) === 26 ? $code : null;
+    }
+
     private function sign(string $code): string
     {
         $mac = substr(hash_hmac('sha256', $code, $this->key, true), 0, 16);
