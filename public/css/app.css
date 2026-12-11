@@ -1,0 +1,58 @@
+:root {
+  --bg: #f6f4ef; --card: #fff; --ink: #1d1b16; --muted: #6b665c; --line: #e2ddd2;
+  --accent: #b5401f; --ok: #1f7a3a; --bad: #b3261e;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.45; }
+a { color: var(--accent); }
+main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem; background: var(--ink); }
+.top a, .top .link { color: #fff; text-decoration: none; margin-left: 1rem; }
+.brand { font-weight: 700; font-size: 1.2rem; margin-left: 0 !important; }
+.inline { display: inline; }
+.link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+h1 { font-size: 1.6rem; margin: .5rem 0 1rem; }
+h2 { font-size: 1.2rem; margin: 1.5rem 0 .5rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.event-row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.event-row h2 { margin: 0 0 .25rem; }
+.right { text-align: right; }
+.price { font-weight: 700; margin: 0 0 .3rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.badge { display: inline-block; padding: .1rem .55rem; border-radius: 99px; background: #ece7dc; font-size: .85rem; }
+.badge.ok { background: #d9f0df; color: var(--ok); }
+.badge.bad { background: #f7dcda; color: var(--bad); }
+.flash { padding: .7rem 1rem; border-radius: 8px; }
+.flash p { margin: 0; }
+.flash.ok { background: #d9f0df; }
+.flash.bad { background: #f7dcda; }
+.form label { display: block; margin-bottom: .8rem; font-weight: 600; }
+.form input, .form select, .form textarea { display: block; width: 100%; margin-top: .25rem; padding: .55rem; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+.narrow { max-width: 420px; margin: 2rem auto; }
+button, .button { display: inline-block; padding: .5rem 1rem; border-radius: 6px; border: 1px solid var(--line); background: #fff; font: inherit; cursor: pointer; text-decoration: none; color: var(--ink); }
+button.primary, .button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { color: var(--bad); }
+.small { padding: .25rem .6rem; }
+.filters { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.filters input { flex: 1; padding: .5rem; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; color: var(--muted); }
+.stat span { display: block; font-size: 1.8rem; font-weight: 700; color: var(--ink); }
+.tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.ticket { text-align: center; }
+.ticket .qr svg { width: 100%; max-width: 240px; height: auto; }
+.code { font-family: ui-monospace, monospace; font-size: .8rem; color: var(--muted); word-break: break-all; }
+body.door main { max-width: 640px; }
+.counter { font-size: 1.1rem; font-weight: 700; }
+.result { border-radius: 12px; padding: 1.2rem; margin-bottom: 1rem; color: #fff; background: #555; text-align: center; }
+.result.ok { background: var(--ok); }
+.result.bad { background: var(--bad); }
+.result .big { font-size: 2.2rem; font-weight: 800; margin: 0; }
+.result p { margin: .3rem 0 0; }
+.camera video { width: 100%; border-radius: 12px; background: #000; min-height: 200px; }
+@media (max-width: 600px) { .event-row { flex-direction: column; align-items: flex-start; } .right { text-align: left; } }
