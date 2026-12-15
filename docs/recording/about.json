@@ -1,0 +1,31 @@
+{
+ "name": "Boleteria",
+ "repo": "https://github.com/LukasCS/boleteria",
+ "where": "a Windows laptop (PHP 8.3 and the app in Docker limited to 4 CPUs; headless Chrome with its fake camera; ffmpeg)",
+ "why_recorded": "Boleteria is a Laravel app with a SQLite database on its server; GitHub Pages can only serve files, so this page shows a recorded run instead.",
+ "summary": "Event tickets with signed QR codes, and a door scanner page that works in a phone browser. In this run scripts/see_it_run.py runs scripts/check.sh in Docker (the tests, both race checks, the door page script, QR codes decoded with jsQR, scans over HTTP) and composer audit, prints all of their output, then uses the app in production mode in Chrome: it buys 2 tickets through the form, signs in as the door account, and gives the door page Chrome's fake camera playing a video of the first ticket's QR code. The page's own camera code lets the person in, the same ticket again says Already used, and the printed code of the second ticket typed into the code box lets that person in.",
+ "how_to_run": [
+  "git clone https://github.com/LukasCS/boleteria && cd boleteria",
+  "composer install",
+  "cp .env.example .env && php artisan key:generate",
+  "touch database/database.sqlite && php artisan migrate --seed",
+  "php artisan serve       # http://localhost:8000, staff sign-ins admin@example.com and door@example.com, password boleteria-demo",
+  "python scripts/see_it_run.py     # the run recorded here (Docker, Playwright, Chrome, ffmpeg)",
+  "python tools/record_run.py --watch \"docs/*.png\" -- python scripts/see_it_run.py   # record it again"
+ ],
+ "step_pattern": "^(ok|FAIL|     race check|\\d+ of \\d+|CHECK)",
+ "numbers": [
+  ["Check", "Result"],
+  ["Tests (php artisan test)", "20 tests, 91 assertions, all pass"],
+  ["Race check: 40 processes each buy 2 tickets at the same moment, 50 seats", "25 orders filled, 15 refused, 0 errors; exactly 50 tickets, numbered 1 to 50 with no repeats"],
+  ["Race check: one ticket scanned by 20 processes at the same moment", "1 let in, 19 refused as already used, 0 errors"],
+  ["QR codes on the ticket page decoded with jsQR", "each decodes to its ticket's exact payload"],
+  ["composer audit", "no security advisories"],
+  ["Door scan, new ticket, one request at a time (4 vCPUs)", "p50 10.6 ms, p99 15.5 ms, 93 req/s"]
+ ],
+ "numbers_note": "From the README; the speed row is scripts/bench.php against the app in production mode on a 4-vCPU Xeon machine.",
+ "notes": [
+  "Every event, venue and buyer in the demo data is made up: 8 events in northern Chile, 617 orders, 1,504 tickets.",
+  "Not tested: the camera of a real phone. The fake camera in Chrome runs the same page code; the run used jsQR."
+ ]
+}

@@ -1,0 +1,360 @@
+{
+"started": "2026-12-15T18:25:08-03:00",
+"date": "2026-12-15",
+"machine": "Windows 11, Intel(R) Core(TM) Ultra 9 275HX",
+"command": "D:\\MastersPlan\\JobsAPP\\.venv\\Scripts\\python.exe scripts\\see_it_run.py",
+"exit_code": 0,
+"duration_s": 37.3,
+"lines": [
+{
+"t": 10.69,
+"text": "ok   the check image builds (PHP 8.3, Composer, Node 24) "
+},
+{
+"t": 21.1,
+"text": "PHP 8.3.37 (cli) (built: Nov 24 2026 04:27:00) (NTS)"
+},
+{
+"t": 21.1,
+"text": "check exit 0"
+},
+{
+"t": 21.1,
+"text": "== composer install"
+},
+{
+"t": 21.1,
+"text": "== tests"
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "   PASS  Tests\\Unit\\TicketCodesTest"
+},
+{
+"t": 21.1,
+"text": "  ✓ payload round trips"
+},
+{
+"t": 21.1,
+"text": "  ✓ changed code or signature is rejected"
+},
+{
+"t": 21.1,
+"text": "  ✓ signature depends on app key"
+},
+{
+"t": 21.1,
+"text": "  ✓ codes are unique"
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "   PASS  Tests\\Feature\\DoorTest"
+},
+{
+"t": 21.1,
+"text": "  ✓ ticket lets one person in once                                       0.13s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ code printed on the ticket can be typed                              0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ forged and wrong event and cancelled tickets are refused             0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ scanner needs sign in                                                0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ door page loads for staff                                            0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ only admins create events and cancel tickets                         0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ used ticket cannot be cancelled                                      0.01s  "
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "   PASS  Tests\\Feature\\PagesTest"
+},
+{
+"t": 21.1,
+"text": "  ✓ public pages                                                         0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ sign in and rate limit                                               0.23s  "
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "   PASS  Tests\\Feature\\TicketSalesTest"
+},
+{
+"t": 21.1,
+"text": "  ✓ buying issues numbered tickets                                       0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ cannot buy more than left                                            0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ quantity limits and past events"
+},
+{
+"t": 21.1,
+"text": "  ✓ no sales after start"
+},
+{
+"t": 21.1,
+"text": "  ✓ order form creates tickets and shows qr codes                        0.02s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ order form validates and reports sold out                            0.01s  "
+},
+{
+"t": 21.1,
+"text": "  ✓ unknown order is 404                                                 0.01s  "
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "  Tests:    20 passed (91 assertions)"
+},
+{
+"t": 21.1,
+"text": "  Duration: 0.54s"
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "== database and demo data"
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "   INFO  Seeding database.  "
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "Seeded 8 events, 617 orders, 1504 tickets."
+},
+{
+"t": 21.1,
+"text": "Staff sign-ins: admin@example.com and door@example.com, password boleteria-demo"
+},
+{
+"t": 21.1,
+"text": "== race check"
+},
+{
+"t": 21.1,
+"text": "40 buyers x 2 tickets for 50 seats: 25 orders filled, 15 refused, 0 errors; sold=50, tickets=50, numbers 1..50 unique=yes"
+},
+{
+"t": 21.1,
+"text": "One ticket scanned by 20 processes at once: 1 let in, 19 refused as already used, 0 errors; admitted scans logged: 1"
+},
+{
+"t": 21.1,
+"text": "race check passed"
+},
+{
+"t": 21.1,
+"text": "== door page script"
+},
+{
+"t": 21.1,
+"text": "door page script: ok (manual code sent, answer shown, counters updated)"
+},
+{
+"t": 21.1,
+"text": "== end-to-end"
+},
+{
+"t": 21.1,
+"text": "ok    event list (200)"
+},
+{
+"t": 21.1,
+"text": "ok    event page (200)"
+},
+{
+"t": 21.1,
+"text": "ok    bought 2 tickets"
+},
+{
+"t": 21.1,
+"text": "ok    ticket page (200)"
+},
+{
+"t": 21.1,
+"text": "ok    QR codes decoded: 2"
+},
+{
+"t": 21.1,
+"text": "ok    staff sign in (302)"
+},
+{
+"t": 21.1,
+"text": "ok    door page (200)"
+},
+{
+"t": 21.1,
+"text": "ok    first scan of ticket 1 (admitted)"
+},
+{
+"t": 21.1,
+"text": "ok    second scan of ticket 1 (already_used)"
+},
+{
+"t": 21.1,
+"text": "ok    first scan of ticket 2 (admitted)"
+},
+{
+"t": 21.1,
+"text": "ok    ticket with one changed character (invalid)"
+},
+{
+"t": 21.1,
+"text": "ok    ticket shown at another event (wrong_event)"
+},
+{
+"t": 21.1,
+"text": "CHECK PASSED"
+},
+{
+"t": 21.1,
+"text": "No security vulnerability advisories found."
+},
+{
+"t": 21.1,
+"text": ""
+},
+{
+"t": 21.1,
+"text": "     PHP 8.3.37"
+},
+{
+"t": 21.1,
+"text": "ok   php artisan test passes Tests: 20 passed (91 assertions)"
+},
+{
+"t": 21.1,
+"text": "     race check: ✓ forged and wrong event and cancelled tickets are refused 0.01s"
+},
+{
+"t": 21.1,
+"text": "     race check: 40 buyers x 2 tickets for 50 seats: 25 orders filled, 15 refused, 0 errors; sold=50, tickets=50, numbers 1..50 unique=yes"
+},
+{
+"t": 21.1,
+"text": "     race check: One ticket scanned by 20 processes at once: 1 let in, 19 refused as already used, 0 errors; admitted scans logged: 1"
+},
+{
+"t": 21.1,
+"text": "ok   scripts/check.sh passes: tests, race checks, door script, QR decode, scans over HTTP "
+},
+{
+"t": 21.1,
+"text": "ok   composer audit finds no advisories No security vulnerability advisories found"
+},
+{
+"t": 25.09,
+"text": "ok   the app starts in production mode in Docker "
+},
+{
+"t": 27.61,
+"text": "ok   the event list shows the demo events 8 links to events"
+},
+{
+"t": 28.27,
+"text": "ok   buying 2 tickets through the form shows 2 tickets with a QR code each /orders/IRNa5nGIPSGvgdHVZMr4LrmIfeexeWm0, 2 tickets, 2 QR codes"
+},
+{
+"t": 28.48,
+"text": "ok   ffmpeg turns the first ticket's QR code into a video for the fake camera "
+},
+{
+"t": 29.86,
+"text": "ok   the door page reads the QR code from the camera and lets the person in Camera on (jsQR reader). Let in: #361 See It Run. Welcome in.; inside 0 to 1"
+},
+{
+"t": 33.72,
+"text": "ok   the same ticket shown again says Already used #361 See It Run. Already used at 18:25:38."
+},
+{
+"t": 33.8,
+"text": "ok   the code printed under the second QR code, typed in the code box, lets that person in typed 'SX96MD4TQ93PEQG5SX2BJCF6YW': Let in, #362 See It Run. Welcome in."
+},
+{
+"t": 33.85,
+"text": "ok   the ticket page now marks the first ticket as used Used 18:25"
+},
+{
+"t": 33.85,
+"text": "ok   no script errors "
+},
+{
+"t": 34.63,
+"text": "13 of 13"
+}
+],
+"shots": [
+{
+"t": 28.02,
+"file": "shot-01.png",
+"source": "events.png"
+},
+{
+"t": 28.37,
+"file": "shot-02.png",
+"source": "tickets.png"
+},
+{
+"t": 29.9,
+"file": "shot-03.png",
+"source": "door-let-in.png"
+},
+{
+"t": 33.75,
+"file": "shot-04.png",
+"source": "door-already-used.png"
+}
+]
+}

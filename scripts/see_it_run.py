@@ -16,6 +16,7 @@
 The app needs its server, so there is no published page to check. Needs Docker, Playwright, Chrome and ffmpeg.
 Exit code 1 when a check fails.
 """
+import os
 import pathlib
 import re
 import shutil
@@ -39,6 +40,7 @@ COPY = ("mkdir /w && cd /src && tar --exclude=./vendor --exclude=./.env --exclud
 PASSWORD = "boleteria-demo"  # the demo password written in README.md
 SLUG = "festival-rock-del-desierto"  # the event scripts/check.sh buys for
 results = []
+RECORD = os.environ.get("RECORD_SHOTS")   # set by tools/record_run.py: the whole check output and more pictures
 
 
 def check(name, good, detail=""):
@@ -74,6 +76,8 @@ def docker_checks(bench):
     ran = subprocess.run(["docker", "run", "--rm", "--cpus=4", "-v", f"{ROOT}:/src:ro", "-v", CACHE, IMAGE, "bash", "-c", script],
                          capture_output=True, timeout=3000)
     said = re.sub(r"\x1b\[[0-9;]*m", "", ran.stdout.decode("utf-8", "replace"))
+    if RECORD:
+        print(said, flush=True)
     if not said.strip():
         print(f"     docker exit {ran.returncode}: {ran.stderr.decode('utf-8', 'replace')[-1500:]}")
     print("     " + (re.search(r"PHP \S+", said) or re.search(r"$", said)).group(0))
@@ -186,6 +190,8 @@ def live_app(p):
         # The page ignores the same code for a moment, then reads it again from the camera.
         door.wait_for_function("document.getElementById('result-title').textContent === 'Already used'", timeout=20000)
         check("the same ticket shown again says Already used", True, door.inner_text("#result-detail"))
+        if RECORD:
+            door.screenshot(path=str(pathlib.Path(RECORD) / "door-already-used.png"))
 
         # The second ticket's printed code, typed: the camera still sees the first ticket, so the answer is
         # recognised by the second ticket's number.

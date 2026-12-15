@@ -12,6 +12,11 @@ phone browser. Built with PHP 8.3, Laravel 13 and SQLite. No paid services.
 - Admins create events, search tickets by number, name or email, and cancel
   tickets. Every scan is logged.
 
+**See it: https://lukascs.github.io/boleteria/** (a recording of a real run on 2026-12-15: the tests, both race checks,
+two tickets bought in Chrome and let in at the door page through Chrome's fake camera, played back step by step with
+the full output and pictures. The app needs its Laravel server, which GitHub Pages cannot run; run it yourself with
+"Run it" below.)
+
 ## How the rules are enforced
 
 **No overselling.** Selling is one conditional update inside an `IMMEDIATE`
